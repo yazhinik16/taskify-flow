@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Hearthwell Warm Cream & Forest Palette */
+:root {
+  --bg: #f5efe4;
+  --surface: #ebe1cf;
+  --surface-2: #e0d3bc;
+  --card-bg: #faf6ee;
+  --ink: #1b1a16;
+  --muted: #5c574d;
+  --accent: #e0532f;
+  --accent-hover: #c8421f;
+  --accent-ink: #f5efe4;
+  --forest: #17332a;
+  --butter: #f2c66a;
+  --hdr-glass: rgba(245, 239, 228, 0.84);
+
+  --u-r: 16px;
+  --u-r2: 12px;
+  --u-r3: 8px;
+  --u-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --u-line: rgba(27, 26, 22, 0.12);
+  --u-line-2: rgba(27, 26, 22, 0.22);
+  --u-border: rgba(27, 26, 22, 0.13);
+  --u-fill: rgba(27, 26, 22, 0.04);
+  --u-fill-2: rgba(27, 26, 22, 0.08);
+  --u-fill-3: rgba(27, 26, 22, 0.14);
+  --u-soft: rgba(27, 26, 22, 0.48);
+  --u-tint: rgba(224, 83, 47, 0.11);
+  --u-accent-text: #b83b1c;
+  --accent-text: #b83b1c;
+  --u-shadow-sm: 0 1px 2px rgba(27, 26, 22, 0.04), 0 6px 16px -6px rgba(27, 26, 22, 0.08);
+  --u-shadow: 0 2px 4px rgba(27, 26, 22, 0.05), 0 18px 36px -12px rgba(27, 26, 22, 0.14);
+}
+
+.dark {
+  --bg: #12241e;
+  --surface: #17332a;
+  --surface-2: #21463a;
+  --card-bg: #19362d;
+  --ink: #f5efe4;
+  --muted: #c2baa8;
+  --accent: #e0532f;
+  --accent-hover: #ea6846;
+  --accent-ink: #faf6ee;
+  --forest: #f2c66a;
+  --butter: #f2c66a;
+  --hdr-glass: rgba(18, 36, 30, 0.84);
+
+  --u-line: rgba(245, 239, 228, 0.12);
+  --u-line-2: rgba(245, 239, 228, 0.22);
+  --u-border: rgba(245, 239, 228, 0.14);
+  --u-fill: rgba(245, 239, 228, 0.05);
+  --u-fill-2: rgba(245, 239, 228, 0.09);
+  --u-fill-3: rgba(245, 239, 228, 0.16);
+  --u-soft: rgba(245, 239, 228, 0.5);
+  --u-tint: rgba(224, 83, 47, 0.18);
+  --u-accent-text: #ff8e70;
+  --accent-text: #ff8e70;
+  --u-shadow-sm: inset 0 1px 0 rgba(245, 239, 228, 0.05), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --u-shadow: inset 0 1px 0 rgba(245, 239, 228, 0.06), 0 20px 40px -12px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hearthwell Frosted Header */
+.ts-header {
+  background: var(--hdr-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Hearthwell Lifted Card / Panel */
+.ts-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-r);
+  box-shadow: var(--u-shadow-sm);
+}
+
+.ts-surface {
+  background: var(--surface);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-r);
+}
+
+.ts-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--card-bg);
+  box-shadow: inset 0 0 0 1px var(--u-line-2), inset 0 -1px 0 var(--u-line);
+}
+
+/* Hearthwell 7px-rounded tomato-fill checklist box */
+.ts-check-box {
+  border-radius: 7px;
+  transition: background-color 220ms var(--u-ease), border-color 220ms var(--u-ease), color 220ms var(--u-ease);
+}
+
+.ts-check-box svg path {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 14;
+  transition: stroke-dashoffset 260ms var(--u-ease) 40ms;
+}
+.ts-check-box.is-done svg path {
+  stroke-dashoffset: 0;
+}
+
+.ts-check-label {
+  position: relative;
+  transition: color 240ms var(--u-ease), opacity 240ms var(--u-ease);
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 24px;
+  top: 12px;
+  z-index: 60;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  width: auto;
+  height: 40px;
+  padding: 0 16px;
+  clip-path: none;
+  display: inline-flex;
+  align-items: center;
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1px solid var(--u-line-2);
+  border-radius: var(--u-r2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

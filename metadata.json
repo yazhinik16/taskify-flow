@@ -1,0 +1,6 @@
+{
+  "name": "Taskify Flow",
+  "description": "A multi-view task management and focus workspace with Kanban boards, schedules, project lists, and productivity tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
